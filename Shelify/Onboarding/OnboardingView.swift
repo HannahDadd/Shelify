@@ -14,11 +14,12 @@ struct OnboardingView: View {
             Spacer()
             HStack {
                 Image(.gilly)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 60)
                 OnboardingText()
             }
             Spacer()
         }
-        .ignoresSafeArea()
-        .background(Color.black.opacity(0.8))
     }
 }

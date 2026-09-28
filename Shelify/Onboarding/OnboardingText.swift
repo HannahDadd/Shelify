@@ -20,9 +20,10 @@ struct OnboardingText: View {
     var body: some View {
         VStack {
             Text(text[place])
+                .font(Font.custom("Bellefair-Regular", size: 18, relativeTo: .body))
                 .padding()
                 .background(Color(UIColor.white))
-                .clipShape(BubbleShape(myMessage: true))
+                .clipShape(BubbleShape(myMessage: false))
                 .foregroundColor(.black)
             StretchedButton(text: "Next", action: {
                 if place != 3 {
@@ -31,6 +32,7 @@ struct OnboardingText: View {
                     seenOnboarding = true
                 }
             })
+            .padding(.top, 32)
         }
         .padding()
     }

@@ -21,25 +21,26 @@ struct ContentView: View {
             ZStack {
                 if !seenOnboarding {
                     OnboardingView()
-                }
-                if !reduceMotion {
-                    GhostView()
-                        .accessibilityHidden(true)
-                }
-                MenuBar(growAction: {
-                    navigationManager.navigate(to: .sprint)
-                }, crystalBallAction: {
-                    navigationManager.navigate(to: .crystalBall)
-                }, statsAction: {
-                    navigationManager.navigate(to: .stats)
-                })
-                VStack {
-                    Text("You've written \(wordsWritten) words")
-                        .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .caption))
-                        .multilineTextAlignment(.center)
-                        .padding()
-                        .background(in: .capsule)
-                    Spacer()
+                } else {
+                    if !reduceMotion {
+                        GhostView()
+                            .accessibilityHidden(true)
+                    }
+                    MenuBar(growAction: {
+                        navigationManager.navigate(to: .sprint)
+                    }, crystalBallAction: {
+                        navigationManager.navigate(to: .crystalBall)
+                    }, statsAction: {
+                        navigationManager.navigate(to: .stats)
+                    })
+                    VStack {
+                        Text("You've written \(wordsWritten) words")
+                            .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .caption))
+                            .multilineTextAlignment(.center)
+                            .padding()
+                            .background(in: .capsule)
+                        Spacer()
+                    }
                 }
             }
             .background {
