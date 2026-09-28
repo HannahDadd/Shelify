@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     @AppStorage(UserDefaultNames.wordsWritten.rawValue) var wordsWritten: Int = 0
+    @AppStorage(UserDefaultNames.seenOnboarding.rawValue) var seenOnboarding: Bool = false
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     @StateObject private var navigationManager = NavigationManager<HomePageRoute>()
     @State var path = NavigationPath([
@@ -18,6 +19,9 @@ struct ContentView: View {
     var body: some View {
         NavigationStack(path: $navigationManager.path) {
             ZStack {
+                if !seenOnboarding {
+                    OnboardingView()
+                }
                 if !reduceMotion {
                     GhostView()
                         .accessibilityHidden(true)
