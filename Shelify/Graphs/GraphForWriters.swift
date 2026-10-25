@@ -16,10 +16,10 @@ struct GraphForWriter: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
-//                Text("✨ Your Writing Stats ✨")
-//                    .font(Font.custom("DynaPuff-Regular", size: 24, relativeTo: .headline))
-//                    .multilineTextAlignment(.center)
-//                    .padding(.bottom, 12)
+                Text("Your Writing Stats")
+                    .font(Font.custom("DynaPuff-Regular", size: 24, relativeTo: .headline))
+                    .multilineTextAlignment(.center)
+                    .padding(.bottom, 12)
                 VStack(alignment: .leading, spacing: 8) {
                     Text("All Time Sprints")
                         .font(Font.custom("DynaPuff-Regular", size: 18, relativeTo: .title))

@@ -27,20 +27,16 @@ struct ContentView: View {
                             .accessibilityHidden(true)
                     }
                     MenuBar(growAction: {
-                        navigationManager.navigate(to: .sprint)
-                    }, crystalBallAction: {
-                        navigationManager.navigate(to: .crystalBall)
-                    }, statsAction: {
-                        navigationManager.navigate(to: .stats)
+                        navigationManager.navigate(to: .growth)
                     })
-                    VStack {
-                        Text("You've written \(wordsWritten) words")
-                            .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .caption))
-                            .multilineTextAlignment(.center)
-                            .padding()
-                            .background(in: .capsule)
-                        Spacer()
-                    }
+//                    VStack {
+//                        Text("You've written \(wordsWritten) words")
+//                            .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .caption))
+//                            .multilineTextAlignment(.center)
+//                            .padding()
+//                            .background(in: .capsule)
+//                        Spacer()
+//                    }
                 }
             }
             .background {
@@ -84,8 +80,19 @@ struct ContentView: View {
                     SprintStack(time: 5, action: {
                             navigationManager.reset()
                         })
-                case .crystalBall:
-                    CrystalBallView()
+                case .growth:
+                    NavView(sprintTapAction: { sprintDuration in
+                        switch sprintDuration {
+                        case .twentyMins:
+                            navigationManager.navigate(to: .sprintTwentyMins)
+                        case .fortyMins:
+                            navigationManager.navigate(to: .sprintFortyMins)
+                        case .oneHr:
+                            navigationManager.navigate(to: .sprintOneHr)
+                        case .debug:
+                            navigationManager.navigate(to: .sprintDebug)
+                        }
+                    })
                 case .stats:
                     GraphForWriter()
                 }
@@ -102,6 +109,6 @@ enum HomePageRoute {
     case sprintOneHr
     case sprintDebug
     
-    case crystalBall
+    case growth
     case stats
 }
