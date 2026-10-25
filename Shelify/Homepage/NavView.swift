@@ -9,6 +9,7 @@ import SwiftUI
 
 struct NavView: View {
     var sprintTapAction: (SprintDurations) -> Void
+    @State private var stats: [Stat] = []
     
     var body: some View {
         TabView {
@@ -16,10 +17,19 @@ struct NavView: View {
                 .tabItem {
                     Label("Grow Library", systemImage: "house.fill")
                 }
-            GraphForWriter()
-                .tabItem {
-                    Label("Stats", systemImage: "chart.bar.xaxis")
+            if stats.count > 2 {
+                GraphForWriter()
+                    .tabItem {
+                        Label("Stats", systemImage: "chart.bar.xaxis")
+                    }
+            }
+        }
+        .onAppear {
+            if let data = UserDefaults.standard.data(forKey: UserDefaultNames.stats.rawValue) {
+                if let decoded = try? JSONDecoder().decode([Stat].self, from: data) {
+                    stats = decoded
                 }
+            }
         }
     }
 }
