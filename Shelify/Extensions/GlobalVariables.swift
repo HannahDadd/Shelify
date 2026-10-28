@@ -72,7 +72,7 @@ public class GlobalVariables {
     ]
     
     public static let inspiringQuotes = [
-        "Let's goooooo!",
+        "Let's write!",
         "You've got this.",
         "Keep going!",
         "I believe in you.",

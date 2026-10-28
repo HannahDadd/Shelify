@@ -19,7 +19,7 @@ struct SprintEndPage: View {
                 .padding(.bottom, 16)
             NumberSection(text: "How many words did you write?", response: $endWordCount)
             Spacer()
-            StretchedButton(text: "Finish", action: {
+            StretchedButton(text: "Next", action: {
                 wordsWritten = wordsWritten + endWordCount
                 let stat = Stat(id: UUID().hashValue, wordsWritten: endWordCount, date: Date())
                 

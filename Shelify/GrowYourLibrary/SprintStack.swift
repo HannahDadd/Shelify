@@ -13,7 +13,7 @@ struct SprintStack: View {
     @State private var timer: Timer? = nil
     @State var viewModel: SprintActivityViewModel?
     
-    @State var sprintState: SprintState = .sprint
+    @State var sprintState: SprintState = .start
     
     let time: Int
     let action: () -> Void
@@ -22,6 +22,12 @@ struct SprintStack: View {
     var body: some View {
         VStack {
             switch sprintState {
+            case .start:
+                StartView(endState: {
+                    sprintState = .sprint
+                },
+                          cancelAction: action,
+                          time: 10)
             case .sprint:
                 SprintView(endState: {
                     sprintState = .end
@@ -30,10 +36,14 @@ struct SprintStack: View {
                     startSprint()
                 }
             case .end:
-                SprintEndPage(action: action)
+                SprintEndPage(action: {
+                    sprintState = .stats
+                })
                     .onAppear {
                         finishSprint()
                     }
+            case .stats:
+                SprintStatsPage(action: action)
             }
         }
         .frame(maxWidth: .infinity)
@@ -81,6 +91,8 @@ struct SprintStack: View {
 }
 
 enum SprintState {
+    case start
     case sprint
     case end
+    case stats
 }

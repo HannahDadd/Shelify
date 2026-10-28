@@ -13,7 +13,7 @@ struct ContentView: View {
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     @StateObject private var navigationManager = NavigationManager<HomePageRoute>()
     @State var path = NavigationPath([
-        HomePageRoute.sprint
+        HomePageRoute.growth
     ])
     
     var body: some View {
@@ -49,24 +49,9 @@ struct ContentView: View {
             }
             .navigationDestination(for: HomePageRoute.self) { route in
                 switch route {
-                case .sprint:
-                    GrowthHompage(
-                        sprintTapAction: { sprintDuration in
-                            switch sprintDuration {
-                            case .twentyMins:
-                                navigationManager.navigate(to: .sprintTwentyMins)
-                            case .fortyMins:
-                                navigationManager.navigate(to: .sprintFortyMins)
-                            case .oneHr:
-                                navigationManager.navigate(to: .sprintOneHr)
-                            case .debug:
-                                navigationManager.navigate(to: .sprintDebug)
-                            }
-                        })
-                    
                 case .sprintTwentyMins:
                     SprintStack(time: 1200, action: {
-                            navigationManager.reset()
+                        navigationManager.pop()
                         })
                 case .sprintFortyMins:
                     SprintStack(time: 2400, action: {
@@ -93,8 +78,6 @@ struct ContentView: View {
                             navigationManager.navigate(to: .sprintDebug)
                         }
                     })
-                case .stats:
-                    GraphForWriter()
                 }
             }
         }
@@ -102,7 +85,6 @@ struct ContentView: View {
 }
 
 enum HomePageRoute {
-    case sprint
     
     case sprintTwentyMins
     case sprintFortyMins
@@ -110,5 +92,4 @@ enum HomePageRoute {
     case sprintDebug
     
     case growth
-    case stats
 }
