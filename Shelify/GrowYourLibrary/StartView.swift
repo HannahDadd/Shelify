@@ -15,17 +15,17 @@ struct StartView: View {
     var body: some View {
         VStack(spacing: 8) {
             Spacer()
-            Text("Get ready!\nThe writing sprint is about to begin!")
+            Text("Let's get those words written!")
                 .foregroundColor(Color.black)
                 .multilineTextAlignment(.center)
                 .font(Font.custom("DynaPuff-Regular", size: 28, relativeTo: .title))
             Spacer()
             Spacer()
-            CountdownTimer(timeRemaining: time, endState: {
-                endState()
-            }, textSize: 120, timeRemainingAction: {_ in })
+            Text(String(format: "%d:%02d", time / 60, time % 60))
+                .foregroundStyle(Color.black)
+                .font(Font.custom("DynaPuff-Regular", size: 120))
             Spacer()
-            StretchedButton(text: "Start now", action: { endState() })
+            StretchedButton(text: "Start Sprint", action: { endState() })
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)

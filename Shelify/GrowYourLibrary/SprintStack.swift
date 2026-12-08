@@ -27,14 +27,18 @@ struct SprintStack: View {
                     sprintState = .sprint
                 },
                           cancelAction: action,
-                          time: 10)
+                          time: time)
             case .sprint:
                 SprintView(endState: {
-                    sprintState = .end
+                    sprintState = .streak
                 }, time: time)
                 .onAppear {
                     startSprint()
                 }
+            case .streak:
+                DailyStreakPage(action: {
+                    sprintState = .end
+                })
             case .end:
                 SprintEndPage(action: {
                     sprintState = .stats
@@ -94,5 +98,7 @@ enum SprintState {
     case start
     case sprint
     case end
+    case streak
+    case badges
     case stats
 }

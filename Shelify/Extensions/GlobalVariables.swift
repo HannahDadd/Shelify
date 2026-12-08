@@ -12,6 +12,8 @@ enum UserDefaultNames: String {
     case notification = "Notification"
     case stats = "Stats"
     case seenOnboarding = "seenOnboarding"
+    case dailyStreak = "dailyStreak"
+    case lastActivityDate = "lastActivityDate"
 }
 
 public class GlobalVariables {
