@@ -8,13 +8,12 @@
 import SwiftUI
 
 struct BadgeSmall: View {
-    let badgeImage: String
-    let badgeTitle: String
-    let badgeText: String
+    let badge: BadgeType
+    let level: Int
     
     var body: some View {
         HStack() {
-            Image(badgeImage)
+            Image(badge.imageName)
             VStack(alignment: .leading) {
                 Text(badgeTitle)
                     .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .body))

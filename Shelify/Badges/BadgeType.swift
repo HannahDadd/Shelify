@@ -6,11 +6,13 @@
 //
 
 protocol BadgeType {
-    var levels : [Int: Int] { get set }
+    var levels : [Int: Int] { get }
+    var imageName : String { get }
 //    var levelText : [Int: String] { get set }
 }
 
-struct WordNerdBadge: BadgeType {
+struct WordWeaverBadge: BadgeType {
+    let imageName: String = "WordWeaver"
     var levels: [Int : Int] = [
         0: 0,
         1: 200,
@@ -27,6 +29,7 @@ struct WordNerdBadge: BadgeType {
 }
 
 struct QuickWordsBadge: BadgeType {
+    let imageName: String = "QuickWords"
     var levels: [Int : Int] = [
         0: 0,
         1: 200,
@@ -43,6 +46,7 @@ struct QuickWordsBadge: BadgeType {
 }
 
 struct StreakFreakBadge: BadgeType {
+    let imageName: String = "StreakFreak"
     var levels: [Int : Int] = [
         0: 0,
         1: 2,
@@ -59,6 +63,7 @@ struct StreakFreakBadge: BadgeType {
 }
 
 struct TwentySprintBadge: BadgeType {
+    let imageName: String = "20min"
     var levels: [Int : Int] = [
         0: 0,
         1: 1,
@@ -75,6 +80,7 @@ struct TwentySprintBadge: BadgeType {
 }
 
 struct FortySprintBadge: BadgeType {
+    let imageName: String = "40min"
     var levels: [Int : Int] = [
         0: 0,
         1: 1,
@@ -91,6 +97,7 @@ struct FortySprintBadge: BadgeType {
 }
 
 struct HourSprintBadge: BadgeType {
+    let imageName: String = "1hr"
     var levels: [Int : Int] = [
         0: 0,
         1: 1,
@@ -107,6 +114,7 @@ struct HourSprintBadge: BadgeType {
 }
 
 struct EditSprintBadge: BadgeType {
+    let imageName: String = "EditFanatic"
     var levels: [Int : Int] = [
         0: 0,
         1: 1,
