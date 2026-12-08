@@ -1,0 +1,59 @@
+//
+//  BadgeTab.swift
+//  Shelfify
+//
+//  Created by Hannah Dadd on 07/12/2026.
+//
+
+import SwiftUI
+
+struct BadgeTab: View {
+    
+    var body: some View {
+        GeometryReader { geo in
+            List {
+                Text("Your Achievements")
+                    .font(Font.custom("DynaPuff-Regular", size: 24, relativeTo: .headline))
+                    .multilineTextAlignment(.center)
+                
+                Section(header: Text("sprints completed").textCase(.uppercase)) {
+                    HStack {
+                        SprintBadge(badge: Badge.twentySprint, width: geo.size.width * 0.29)
+                        Spacer()
+                        SprintBadge(badge: Badge.fortySprint, width: geo.size.width * 0.29)
+                        Spacer()
+                        SprintBadge(badge: Badge.hourSprint, width: geo.size.width * 0.29)
+                    }
+                }
+                .listRowBackground(Color.clear)
+                
+                Section(header: Text("quick words").textCase(.uppercase)) {
+                    BadgePromo(badge: Badge.quickWords250)
+                    BadgePromo(badge: Badge.quickWords500)
+                    BadgePromo(badge: Badge.quickWords1000)
+                    BadgePromo(badge: Badge.quickWords2000)
+                    BadgePromo(badge: Badge.quickWords5000)
+                }
+                
+                Section(header: Text("Word nerd").textCase(.uppercase)) {
+                    BadgePromo(badge: Badge.wordNerd200)
+                    BadgePromo(badge: Badge.wordNerd500)
+                    BadgePromo(badge: Badge.wordNerd1000)
+                    BadgePromo(badge: Badge.wordNerd10000)
+                    BadgePromo(badge: Badge.wordNerd20000)
+                    BadgePromo(badge: Badge.wordNerd50000)
+                }
+                
+                Section(header: Text("streak freak").textCase(.uppercase)) {
+                    BadgePromo(badge: Badge.streakFreak2)
+                    BadgePromo(badge: Badge.streakFreak7)
+                    BadgePromo(badge: Badge.streakFreak14)
+                    BadgePromo(badge: Badge.streakFreak31)
+                    BadgePromo(badge: Badge.streakFreak100)
+                }
+            }
+            .listStyle(.insetGrouped)
+            .navigationSplitViewStyle(.prominentDetail)
+        }
+    }
+}
