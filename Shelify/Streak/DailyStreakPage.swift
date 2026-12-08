@@ -10,7 +10,6 @@ import SwiftUI
 struct DailyStreakPage: View {
     @State private var trimEnd: CGFloat = 0.0
     @AppStorage(UserDefaultNames.dailyStreak.rawValue) var dailyStreak: Int = 0
-    @State var endWordCount: Int = 0
     let action: () -> Void
     
     var body: some View {
@@ -34,23 +33,9 @@ struct DailyStreakPage: View {
                         trimEnd = 1.0
                     }
                 }
+            StreakCTA()
             Spacer()
             StretchedButton(text: "Next", action: {
-                wordsWritten = wordsWritten + endWordCount
-                let stat = Stat(id: UUID().hashValue, wordsWritten: endWordCount, date: Date())
-                
-                // add statistics
-                var statsToAppend: [Stat] = []
-                let encoder = JSONEncoder()
-                if let data = UserDefaults.standard.data(forKey: UserDefaultNames.stats.rawValue) {
-                    if let decoded = try? JSONDecoder().decode([Stat].self, from: data) {
-                        statsToAppend.append(contentsOf: decoded)
-                    }
-                }
-                statsToAppend.append(stat)
-                if let encoded = try? encoder.encode(statsToAppend) {
-                    UserDefaults.standard.set(encoded, forKey: UserDefaultNames.stats.rawValue)
-                }
                 action()
             })
         }
