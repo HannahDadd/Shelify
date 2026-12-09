@@ -13,12 +13,25 @@ struct BadgeSmall: View {
     
     var body: some View {
         HStack() {
-            Image(badge.imageName)
-            VStack(alignment: .leading) {
-                Text(badgeTitle)
-                    .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .body))
-                Text(badgeText)
-                    .font(Font.custom("Bellefair-Regular", size: 11, relativeTo: .body))
+            if level == 10 {
+                Image(badge.imageName)
+                    .foregroundColor(Color.gold)
+                VStack(alignment: .leading) {
+                    Text(badge.badgeName)
+                        .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .body))
+                    Text("Acheived!")
+                        .font(Font.custom("Bellefair-Regular", size: 12, relativeTo: .body))
+                }
+            } else {
+                Image(badge.imageName)
+                VStack(alignment: .leading) {
+                    Text(badge.badgeName)
+                        .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .body))
+                    Text("Level: \(level)")
+                        .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .body))
+                    Text("Next level:  ")
+                        .font(Font.custom("Bellefair-Regular", size: 11, relativeTo: .body))
+                }
             }
         }
         .padding()
