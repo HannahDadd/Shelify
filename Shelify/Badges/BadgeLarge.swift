@@ -8,17 +8,16 @@
 import SwiftUI
 
 struct BadgeLarge: View {
-    let badgeImage: String
-    let badgeTitle: String
-    let badgeText: String
+    let badge: BadgeType
+    let level: Int
     
     var body: some View {
         VStack(alignment: .center, spacing: 15) {
-            Image(badgeImage)
-            Text(badgeTitle)
+            Image(badge.imageName)
+            Text(badge.badgeName)
                 .font(Font.custom("DynaPuff-Regular", size: 24, relativeTo: .headline))
                 .multilineTextAlignment(.center)
-            Text(badgeText)
+            Text(badge.getCurrentLevelText(level: level))
                 .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .body))
         }
         .padding()
