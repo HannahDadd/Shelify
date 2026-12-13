@@ -30,22 +30,26 @@ struct SprintStack: View {
                           time: time)
             case .sprint:
                 SprintView(endState: {
-                    sprintState = .streak
+                    sprintState = .end
                 }, time: time)
                 .onAppear {
                     startSprint()
                 }
-            case .streak:
-                DailyStreakPage(action: {
-                    sprintState = .end
-                })
             case .end:
                 SprintEndPage(action: {
-                    sprintState = .stats
+                    sprintState = .streak
                 })
                     .onAppear {
                         finishSprint()
                     }
+            case .streak:
+                DailyStreakPage(action: {
+                    sprintState = .badges
+                })
+            case .badges:
+                DailyStreakPage(action: {
+                    sprintState = .end
+                })
             case .stats:
                 SprintStatsPage(action: action)
             }
