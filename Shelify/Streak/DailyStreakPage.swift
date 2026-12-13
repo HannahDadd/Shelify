@@ -8,8 +8,8 @@
 import SwiftUI
 
 struct DailyStreakPage: View {
-    @State private var trimEnd: CGFloat = 0.0
     @AppStorage(UserDefaultNames.dailyStreak.rawValue) var dailyStreak: Int = 0
+    @State private var trimEnd: CGFloat = 0.0
     let action: () -> Void
     
     var body: some View {
@@ -22,10 +22,9 @@ struct DailyStreakPage: View {
                     Circle()
                         .trim(from: 0.0, to: trimEnd)
                         .stroke(
-                            Color.blue,
+                            Color.badgeCircle,
                             style: StrokeStyle(lineWidth: 4, lineCap: .round)
                         )
-                        // Rotates -90 degrees so the circle starts drawing from the top (12 o'clock)
                         .rotationEffect(.degrees(-90))
                 )
                 .onAppear {
@@ -33,7 +32,7 @@ struct DailyStreakPage: View {
                         trimEnd = 1.0
                     }
                 }
-            StreakCTA()
+            StreakDayView()
             Spacer()
             StretchedButton(text: "Next", action: {
                 action()

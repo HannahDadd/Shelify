@@ -36,6 +36,9 @@ struct StreakCTA: View {
     }
     
     func isDayLit(offset: Int, streakCount: Int, lastActivityTimestamp: Double) -> Bool {
+        if streakCount == 0 {
+            return false
+        }
         let calendar = Calendar.current
         let endDate = calendar.startOfDay(for: Date.init(timeIntervalSince1970: lastActivityTimestamp))
         let startDate = calendar.date(byAdding: .day, value: (streakCount * -1), to: endDate)!
