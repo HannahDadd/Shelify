@@ -29,14 +29,29 @@ struct ContentView: View {
                     MenuBar(growAction: {
                         navigationManager.navigate(to: .growth)
                     })
-//                    VStack {
-//                        Text("You've written \(wordsWritten) words")
-//                            .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .caption))
-//                            .multilineTextAlignment(.center)
-//                            .padding()
-//                            .background(in: .capsule)
-//                        Spacer()
-//                    }
+                    //                    VStack {
+                    //                        Text("You've written \(wordsWritten) words")
+                    //                            .font(Font.custom("Bellefair-Regular", size: 14, relativeTo: .caption))
+                    //                            .multilineTextAlignment(.center)
+                    //                            .padding()
+                    //                            .background(in: .capsule)
+                    //                        Spacer()
+                    //                    }
+                }
+            }
+            .onAppear {
+                if let data = UserDefaults.standard.data(forKey: UserDefaultNames.stats.rawValue) {
+                    if let decoded = try? JSONDecoder().decode([Stat].self, from: data) {
+                        // filter stats older than 1 year to keep storage lean
+                        guard let threeMonthsAgo = Calendar.current.date(byAdding: .year, value: -1, to: .now) else {
+                            return
+                        }
+                        let encoder = JSONEncoder()
+                        let newStats = decoded.filter { $0.date < threeMonthsAgo }
+                        if let encoded = try? encoder.encode(newStats) {
+                            UserDefaults.standard.set(newStats, forKey: UserDefaultNames.stats.rawValue)
+                        }
+                    }
                 }
             }
             .background {
@@ -52,7 +67,7 @@ struct ContentView: View {
                 case .sprintTwentyMins:
                     SprintStack(time: 1200, action: {
                         navigationManager.pop()
-                        })
+                    })
                 case .sprintFortyMins:
                     SprintStack(time: 2400, action: {
                         navigationManager.reset()
@@ -63,8 +78,8 @@ struct ContentView: View {
                     })
                 case .sprintDebug:
                     SprintStack(time: 5, action: {
-                            navigationManager.reset()
-                        })
+                        navigationManager.reset()
+                    })
                 case .growth:
                     NavView(sprintTapAction: { sprintDuration in
                         switch sprintDuration {

@@ -23,6 +23,15 @@ enum UserDefaultNames: String {
     case streakFreakLevel = "streakFreakLevel"
     case quickWordsLevel = "quickWordsLevel"
     case editFanaticLevel = "editFanaticLevel"
+    case statsGeekLevel = "statsGeekLevel"
+    case growerLevel = "growerLevel"
+    
+    // Numbers for badges
+    case twentySprintsNo = "twentySprintsNo"
+    case fortySprintsNo = "fortySprintsNo"
+    case hourSprintsNo = "hourSprintsNo"
+    case editSprintNo = "editSprintNo"
+    case statsNo = "statsNo"
 }
 
 public class GlobalVariables {

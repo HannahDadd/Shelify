@@ -17,12 +17,14 @@ struct NavView: View {
                 .tabItem {
                     Label("Grow Library", systemImage: "house.fill")
                 }
-            if stats.count > 2 {
-                GraphForWriter()
-                    .tabItem {
-                        Label("Stats", systemImage: "chart.bar.xaxis")
-                    }
-            }
+            GraphForWriter()
+                .tabItem {
+                    Label("Stats", systemImage: "chart.bar.xaxis")
+                }
+            BadgeTab()
+                .tabItem {
+                    Label("Badges", systemImage: "shield")
+                }
         }
         .onAppear {
             if let data = UserDefaults.standard.data(forKey: UserDefaultNames.stats.rawValue) {

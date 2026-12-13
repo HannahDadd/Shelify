@@ -30,9 +30,9 @@
             filePath = "Shelify/GrowYourLibrary/SprintStack.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "75"
-            endingLineNumber = "75"
-            landmarkName = "startSprint()"
+            startingLineNumber = "79"
+            endingLineNumber = "79"
+            landmarkName = "cancelSprint()"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
